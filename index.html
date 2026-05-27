@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Future Day Together ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    overflow-x:hidden;
+    background:black;
+    color:white;
+}
+
+.scene{
+    height:100vh;
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+    position:relative;
+}
+
+/* INTRO */
+
+.intro{
+    background:black;
+}
+
+#typing{
+    font-size:3rem;
+    width:85%;
+    line-height:1.5;
+    text-shadow:0 0 20px white;
+}
+
+/* MORNING */
+
+.morning{
+    background:linear-gradient(to bottom,#ffcc70,#ff8177);
+    color:black;
+}
+
+/* WALK */
+
+.walk{
+    background:url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1400&auto=format&fit=crop') center/cover;
+}
+
+.walk::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.5);
+}
+
+.walk-content{
+    position:relative;
+    z-index:2;
+}
+
+/* MEMORIES */
+
+.fun{
+    background:#111;
+}
+
+.photos{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    justify-content:center;
+    margin-top:30px;
+}
+
+.photos img{
+    width:220px;
+    height:300px;
+    object-fit:cover;
+    border-radius:20px;
+    border:4px solid white;
+    box-shadow:0 0 20px rgba(255,255,255,0.3);
+}
+
+/* SUNSET */
+
+.sunset{
+    background:linear-gradient(to bottom,#ff512f,#dd2476);
+}
+
+/* END */
+
+.end{
+    background:black;
+}
+
+button{
+    margin-top:40px;
+    padding:15px 40px;
+    border:none;
+    border-radius:50px;
+    background:white;
+    color:black;
+    font-size:1rem;
+    cursor:pointer;
+}
+
+.music-btn{
+    position:fixed;
+    top:20px;
+    right:20px;
+    z-index:999;
+    background:#ff4081;
+    color:white;
+    border:none;
+    border-radius:50px;
+    padding:12px 25px;
+    cursor:pointer;
+}
+
+.stars{
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    pointer-events:none;
+    z-index:-1;
+}
+
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    animation:blink 2s infinite;
+}
+
+@keyframes blink{
+    0%,100%{
+        opacity:0.2;
+    }
+
+    50%{
+        opacity:1;
+    }
+}
+
+@media(max-width:768px){
+
+    #typing{
+        font-size:2rem;
+    }
+
+    .photos img{
+        width:160px;
+        height:220px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<!-- MUSIC BUTTON -->
+
+<button class="music-btn" onclick="playMusic()">
+🎵 Music Start
+</button>
+
+<!-- MUSIC -->
+
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mp3">
+</audio>
+
+<!-- INTRO -->
+
+<section class="scene intro">
+
+<h1 id="typing"></h1>
+
+</section>
+
+<!-- MORNING -->
+
+<section class="scene morning">
+
+<h1 style="font-size:4rem;">Good Morning ☀️</h1>
+
+<p style="margin-top:20px; font-size:1.3rem;">
+    Aaj finally late reply nahi hoga :)
+</p>
+
+</section>
+
+<!-- WALK -->
+
+<section class="scene walk">
+
+<div class="walk-content">
+
+<h1 style="font-size:4rem;">
+    Evening Walk 🚶
+</h1>
+
+<p style="margin-top:20px; font-size:1.3rem;">
+    Aaj phone nahi... tu saamne hai.
+</p>
+
+</div>
+
+</section>
+
+<!-- MEMORIES -->
+
+<section class="scene fun">
+
+<h1 style="font-size:3rem;">
+    Hamari Memories ❤️
+</h1>
+
+<div class="photos">
+
+<img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=900&auto=format&fit=crop">
+
+<img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=900&auto=format&fit=crop">
+
+</div>
+
+</section>
+
+<!-- SUNSET -->
+
+<section class="scene sunset">
+
+<h1 style="font-size:4rem;">
+    Kaash ye din kabhi khatam hi na ho 🌇
+</h1>
+
+<p style="margin-top:20px; font-size:1.3rem;">
+    Kuch log door hokar bhi dil ke sabse kareeb hote hai.
+</p>
+
+</section>
+
+<!-- END -->
+
+<section class="scene end">
+
+<h1 style="font-size:3rem;">
+    Tu meri daily life ka best part ban gayi ❤️
+</h1>
+
+<p style="margin-top:20px; font-size:1.2rem;">
+    Distance temporary hai...
+    but tu permanently meri life ka part ban gayi.
+</p>
+
+<!-- VOICE -->
+
+<div style="margin-top:30px;">
+
+<audio controls>
+    <source src="voice.mp3" type="audio/mp3">
+</audio>
+
+</div>
+
+<button onclick="showMessage()">
+    One Last Message
+</button>
+
+</section>
+
+<script>
+
+/* TYPING EFFECT */
+
+let text = "Socho agar ek din ke liye distance gayab ho jaye...? ❤️";
+
+let i = 0;
+
+function typing(){
+
+    if(i < text.length){
+
+        document.getElementById("typing").innerHTML += text.charAt(i);
+
+        i++;
+
+        setTimeout(typing,70);
+
+    }
+
+}
+
+typing();
+
+/* MUSIC */
+
+function playMusic(){
+
+    document.getElementById("bgMusic").play();
+
+}
+
+/* FINAL MESSAGE */
+
+function showMessage(){
+
+alert(
+`Pata nahi future me kya hoga...
+
+Lekin ek baat pakki hai,
+
+tu meri life ka
+bohot special part ban chuki hai ❤️`
+);
+
+}
+
+/* STARS */
+
+for(let i=0;i<150;i++){
+
+    let star = document.createElement("div");
+
+    star.classList.add("star");
+
+    star.style.top = Math.random()*100 + "%";
+
+    star.style.left = Math.random()*100 + "%";
+
+    star.style.animationDuration = (Math.random()*3+1)+"s";
+
+    document.querySelector(".stars").appendChild(star);
+
+}
+
+</script>
+
+</body>
+</html>
